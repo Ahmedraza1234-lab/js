@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Tasks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        pre {
+            background: #222;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>JavaScript Output</h2>
+<pre id="console"></pre>
+
+<script>
+// Custom console.logln() function
+console.logln = function(message) {
+    console.log(message);
+    document.getElementById("console").textContent += message + "\n";
+};
+
+// -------------------
+// 1) Count even numbers
+// -------------------
+let arr = [2, 5, 8, 11, 14, 17, 20];
+let evenCount = arr.filter(num => num % 2 === 0).length;
+
+console.logln("Even numbers = " + evenCount);
+console.logln("");
+
+// ------------------------------
+// 2) Remove duplicate elements
+// ------------------------------
+let arrayWithDuplicates = [2, 4, 2, 5, 4, 7, 8, 5];
+let uniqueArray = [...new Set(arrayWithDuplicates)];
+
+console.logln("Array without duplicates = " + uniqueArray.join(", "));
+console.logln("");
+
+// --------------------------------------
+// 3) Count how many 5-star ratings exist
+// --------------------------------------
+let ratings = [5, 4, 5, 3, 5, 4, 2];
+let fiveStarCount = ratings.filter(r => r === 5).length;
+
+console.logln("5-star ratings = " + fiveStarCount);
+console.logln("");
+
+// -------------------------------
+// 4) Check temperatures for fever
+// -------------------------------
+let temps = [98.4, 101.1, 99.0, 102.5, 100.1];
+
+console.logln("Temperature Status:");
+temps.forEach(t => {
+    let status = t > 100.4 ? "Fever" : "Normal";
+    console.logln(`${t} → ${status}`);
+});
+</script>
+
+</body>
+</html>
